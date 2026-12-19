@@ -1,7 +1,7 @@
  <div align="center">
 
 
-# Beat Saber Weather (WeatherReloaded)
+# Beat Saber Weather | Reloaded
 
 
 An updated  fork of the Weather mod for Beat Saber 1.40.8, adding custom particle and environmental effects to menus and gameplay.
@@ -28,9 +28,9 @@ Built against 1.40.8, may work for other versions
 
 ## Features
 
-* **Menus & Gameplay:** Run particle effects in the main menu and while playing songs.
+* **Menus & Gameplay:** Effects show in the main menu and while playing songs.
 
-* **BSML UI:** Built-in settings menu to toggle and configure effects on the fly.
+* **BSML UI:** Built-in settings menu to toggle and configure effects.
 
 * **Pre-bundled Effects:** The download comes packed with all existing weather effects ready to go.
 

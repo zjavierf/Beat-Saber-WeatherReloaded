@@ -1,29 +1,13 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
-
-    <Import Project="WeatherReloaded.csproj.user" Condition="Exists('WeatherReloaded.csproj.user')"/>
-
-    <PropertyGroup>
-        <TargetFramework>net472</TargetFramework>
-        <!-- Some features of the latest version of C# aren't available in Beat Saber. Refer to the unity docs for info -->
-        <!-- https://docs.unity3d.com/2022.3/Documentation/Manual/CSharpCompiler.html -->
-        <LangVersion>latest</LangVersion>
-        <Nullable>enable</Nullable>
-        <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
-        <EnableFrameworkPathOverride>true</EnableFrameworkPathOverride>
-        <FrameworkPathOverride>$(BeatSaberDir)\Beat Saber_Data\Managed</FrameworkPathOverride>
-        <MarkPackageReferencesAsExternallyResolved>false</MarkPackageReferencesAsExternallyResolved>
-    </PropertyGroup>
-
-    <ItemGroup>
-        <PackageReference Include="BeatSaberModdingTools.Tasks" Version="2.0.0-beta7">
-            <PrivateAssets>all</PrivateAssets>
-            <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
-        </PackageReference>
-    </ItemGroup>
-
-    <ItemGroup>
-        <None Include="WeatherReloaded.csproj.user" Condition="Exists('WeatherReloaded.csproj.user')"/>
-    </ItemGroup>
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <OutputType>Library</OutputType>
+    <LangVersion>9</LangVersion>
+    <Nullable>enable</Nullable>
+    <EnableNETAnalyzers>true</EnableNETAnalyzers>
+    <DebugType>portable</DebugType>
+  </PropertyGroup>
 
     <ItemGroup>
         <Reference Include="0Harmony">
@@ -66,22 +50,18 @@
             <HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\IPA.Loader.dll</HintPath>
             <Private>false</Private>
         </Reference>
-        <Reference Include="Main">
+        <Reference Include="Main" Publicize="true">
             <HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\Main.dll</HintPath>
             <Private>false</Private>
         </Reference>
-        <Reference Include="mscorlib"/>
-        <Reference Include="netstandard"/>
         <Reference Include="Newtonsoft.Json">
-            <HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\Newtonsoft.Json.dll</HintPath>
+            <HintPath>$(BeatSaberDir)\Libs\Newtonsoft.Json.dll</HintPath>
             <Private>false</Private>
         </Reference>
         <Reference Include="SiraUtil">
             <HintPath>$(BeatSaberDir)\Plugins\SiraUtil.dll</HintPath>
             <Private>false</Private>
         </Reference>
-        <Reference Include="System"/>
-        <Reference Include="System.Core"/>
         <Reference Include="Unity.TextMeshPro">
             <HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\Unity.TextMeshPro.dll</HintPath>
             <Private>false</Private>
@@ -110,43 +90,43 @@
             <HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\UnityEngine.JSONSerializeModule.dll</HintPath>
             <Private>false</Private>
         </Reference>
+        <Reference Include="UnityEngine.TextCoreModule">
+            <HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\UnityEngine.TextCoreModule.dll</HintPath>
+            <Private>false</Private>
+        </Reference>
         <Reference Include="UnityEngine.TextRenderingModule">
             <HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\UnityEngine.TextRenderingModule.dll</HintPath>
             <Private>false</Private>
         </Reference>
         <Reference Include="UnityEngine.UI">
             <HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\UnityEngine.UI.dll</HintPath>
-            <Private>False</Private>
+            <Private>false</Private>
         </Reference>
         <Reference Include="UnityEngine.UIElementsModule">
             <HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\UnityEngine.UIElementsModule.dll</HintPath>
-            <Private>False</Private>
+            <Private>false</Private>
         </Reference>
         <Reference Include="UnityEngine.UIModule">
             <HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\UnityEngine.UIModule.dll</HintPath>
-            <Private>False</Private>
-        </Reference>
-        <Reference Include="Zenject">
-            <HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\Zenject.dll</HintPath>
-            <Private>false</Private>
-        </Reference>
-        <Reference Include="Zenject-usage">
-            <HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\Zenject-usage.dll</HintPath>
-            <Private>false</Private>
-        </Reference>
-        <Reference Include="ZenjectExtension">
-            <HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\ZenjectExtension.dll</HintPath>
             <Private>false</Private>
         </Reference>
     </ItemGroup>
 
-    <ItemGroup>
-      <None Remove="Forecast.bsml" />
-      <EmbeddedResource Include="Forecast.bsml" />
-      <None Remove="EffectSettings.bsml" />
-      <EmbeddedResource Include="EffectSettings.bsml" />
-      <None Remove="DefaultCover.png" />
-      <EmbeddedResource Include="DefaultCover.png" />
-    </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Resources\WeatherIcon.png" />
+    <EmbeddedResource Include="UI\BSML\EffectSettings.bsml" />
+    <EmbeddedResource Include="UI\BSML\EffectList.bsml" />
+    <None Include="Directory.Build.props" Condition="Exists('Directory.Build.props')" />
+    <None Include="Directory.Build.targets" Condition="Exists('Directory.Build.targets')" />
+    <None Include="Weather.csproj.user" Condition="Exists('Weather.csproj.user')" />
+  </ItemGroup>
 
+  <ItemGroup>
+    <EmbeddedResource Include="manifest.json" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="BeatSaberModdingTools.Tasks" Version="2.0.0-beta7" PrivateAssets="all" />
+    <PackageReference Include="BepInEx.AssemblyPublicizer.MSBuild" Version="0.4.1" PrivateAssets="all" />
+  </ItemGroup>
 </Project>

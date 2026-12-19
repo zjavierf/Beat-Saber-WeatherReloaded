@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<Project>
-  <PropertyGroup>
-		<!-- Change this path if necessary. Make sure it ends with a backslash. -->
-		<BeatSaberDir>C:/Steam/steamapps/common/Beat Saber</BeatSaberDir>
-  </PropertyGroup>
-</Project>
