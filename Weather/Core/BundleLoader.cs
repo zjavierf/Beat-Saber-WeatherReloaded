@@ -17,7 +17,7 @@ namespace Weather.Core
 
         public static void LoadDefaultCover()
         {
-            DefaultTex = ResourceLoader.LoadSpriteFromResources("Weather.WeatherIcon.png");
+            DefaultTex = ResourceLoader.LoadSpriteFromResources("Weather.Resources.WeatherIcon.png");
         }
 
         private static void LoadFromFileAsync(string path, Action<AsyncOperation, string> callback)
