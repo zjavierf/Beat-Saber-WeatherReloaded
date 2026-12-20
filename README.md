@@ -106,4 +106,7 @@ Built against 1.40.8, may work for other versions
 <img width="800" alt="Space Warp" src="https://github.com/user-attachments/assets/9b377a66-b255-4b19-b03e-86f9c6f96d0a" />
 
 
-</details> 
+</details>
+
+## AI Usage Disclaimer
+*Made with AI assistance; manually reviewed and tested on Beat Saber 1.40.8.*
